@@ -1,16 +1,26 @@
 {
-  "month": "November 2026",
-  "effective": "2026-11-02",
-  "updated": "2026-11-10",
+  "month": "December 2026",
+  "effective": null,
+  "updated": "2026-12-01",
   "currency": "BHD",
   "unit": "per litre",
   "prices": {
-    "jayyid": 0.235,
-    "mumtaz": 0.277,
-    "super": 0.41,
-    "diesel": 0.26
+    "jayyid": 0.218,
+    "mumtaz": 0.238,
+    "super": 0.378,
+    "diesel": 0.245
   },
   "history": [
+    {
+      "month": "November 2026",
+      "effective": "2026-11-02",
+      "prices": {
+        "jayyid": 0.235,
+        "mumtaz": 0.277,
+        "super": 0.41,
+        "diesel": 0.26
+      }
+    },
     {
       "month": "October 2026",
       "effective": "2026-10-02",
@@ -31,5 +41,6 @@
         "diesel": 0.229
       }
     }
-  ]
+  ],
+  "source": "Announcement image shared by the app owner, 2026-12-01"
 }
