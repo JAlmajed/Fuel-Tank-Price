@@ -47,7 +47,7 @@
     }
 
     function drawChart() {
-        var W = 360, H = 210, L = 42, R = 16, T = 22, B = 28;
+        var W = 360, H = 224, L = 42, R = 16, T = 22, B = 40;
         var ordered = entries.slice().reverse();
         var vals = ordered.map(function (e) { return e.prices[fuel]; });
         var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
@@ -70,11 +70,14 @@
             var last = i === ordered.length - 1;
             svg += '<circle class="dot' + (last ? " now" : "") + '" cx="' + x(i).toFixed(1) + '" cy="' + y(vals[i]).toFixed(1) +
                 '" r="' + (last ? 5 : 3) + '"><title>' + e.month + ": " + f3(vals[i]) + ' BHD</title></circle>';
-            svg += '<text class="axis" x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + e.month.slice(0, 3) + '</text>';
+            svg += '<text class="axis" x="' + x(i).toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle">' + e.month.slice(0, 3) + '</text>';
+            if (i === 0 || e.month.indexOf("January") === 0) {
+                svg += '<text class="axis" x="' + x(i).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">&#8217;' + e.month.split(" ")[1].slice(2) + '</text>';
+            }
         });
 
         var lx = x(ordered.length - 1), ly = y(vals[vals.length - 1]);
-        svg += '<text class="val" x="' + (lx - 8) + '" y="' + (ly - 10) + '" text-anchor="end">' + f3(vals[vals.length - 1]) + '</text>';
+        svg += '<text class="val" x="' + (lx - 10) + '" y="' + (ly + 20) + '" text-anchor="end">' + f3(vals[vals.length - 1]) + '</text>';
 
         $("chart").innerHTML = svg;
         $("chart").setAttribute("aria-label", fuelName(fuel) + " price per litre by month");
@@ -132,7 +135,7 @@
         sel.value = fuel;
         sel.addEventListener("change", function () { fuel = sel.value; render(); });
 
-        var n = "Prices in BHD per litre, set by the Fuel Pricing and Monitoring Committee. The list starts in January 2026.";
+        var n = "Prices in BHD per litre, set by the Fuel Pricing and Monitoring Committee. The list starts in " + entries[entries.length - 1].month + ". New rates took effect on 30 December 2025, so that month shows the old rates.";
         if (entries[0].note) n += " " + entries[0].month + ": " + entries[0].note.charAt(0).toLowerCase() + entries[0].note.slice(1) + ".";
         $("note").textContent = n;
         render();

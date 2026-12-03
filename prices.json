@@ -1,7 +1,7 @@
 {
   "month": "December 2026",
-  "effective": null,
-  "updated": "2026-12-01",
+  "effective": "2026-12-02",
+  "updated": "2026-12-03",
   "currency": "BHD",
   "unit": "per litre",
   "prices": {
@@ -122,7 +122,18 @@
         "diesel": 0.2
       },
       "note": "Set on 30 December 2025"
+    },
+    {
+      "month": "December 2025",
+      "effective": "2025-12-01",
+      "prices": {
+        "jayyid": 0.14,
+        "mumtaz": 0.2,
+        "super": 0.235,
+        "diesel": 0.18
+      },
+      "note": "Until 29 December"
     }
   ],
-  "note": "From a shared announcement image, not yet checked against the official notice"
+  "source": "The Edge, 1 December 2026 (citing the Bahrain News Agency release)"
 }

@@ -19,7 +19,7 @@ A mobile-friendly calculator for monthly fuel cost in Bahrain (BHD). Pick a fuel
 | `index.html` | Page layout |
 | `style.css` | Styling |
 | `app.js` | JavaScript: loads prices, calculates, saves your inputs |
-| `history.html`, `history.js` | Price history page: every month since January 2026, with a chart |
+| `history.html`, `history.js` | Price history page: every month since December 2025, with a chart |
 | `prices.json` | Current pump prices |
 | `scripts/update_prices.py` | Finds the monthly announcement and rewrites `prices.json` |
 | `.github/workflows/update-prices.yml` | Runs the script on the 2nd to 5th of each month |
