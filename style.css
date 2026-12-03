@@ -308,21 +308,6 @@ option {
   border-color: var(--ball);
 }
 
-.row.four {
-  grid-template-columns: 1.25fr 1fr 1fr 1fr;
-  gap: 6px;
-  padding: 12px 14px;
-}
-
-.row.four .val {
-  font-size: 15px;
-}
-
-.row.four .val small {
-  font-size: 10px;
-  line-height: 1.25;
-}
-
 .row.two {
   grid-template-columns: 1.4fr 1fr;
 }

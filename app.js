@@ -254,20 +254,17 @@
             var change = now - before;                         // BHD per litre
             var litresBefore = byPrice ? amount / before : u.litres;
             var spendBefore = byPrice ? amount : u.litres * before;
-            var costDiff = litresBefore * change;              // same litres, new price
             var litreDiff = spendBefore / now - litresBefore;  // same money, new price
 
-            var k1 = trend(change, 0.0005), k2 = trend(costDiff, 0.0005);
+            var k1 = trend(change, 0.0005);
             var k3 = Math.abs(litreDiff) < 0.005 ? "same" : litreDiff > 0 ? "down" : "up"; // more litres is good
 
             var t1 = k1 === "same" ? "0 fils" : fils(change);
-            var t2 = k2 === "same" ? "0.000" : sign(costDiff, f3(Math.abs(costDiff)));
             var t3 = k3 === "same" ? "0.00 L" : sign(litreDiff, Math.abs(litreDiff).toFixed(2) + " L");
 
-            return '<div class="row four' + (f.id === state.fuel ? " on" : "") + '">' +
+            return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
                 '<div class="name">' + f.name + '<small>' + f3(before) + ' &rarr; ' + f3(now) + '</small></div>' +
                 '<div class="val chg ' + k1 + '">' + t1 + '<small>per litre</small></div>' +
-                '<div class="val chg ' + k2 + '">' + t2 + '<small>' + (byPrice ? "BHD, same L" : "BHD / month") + '</small></div>' +
                 '<div class="val chg ' + k3 + '">' + t3 + '<small>same spend</small></div>' +
                 '</div>';
         }).join("");
