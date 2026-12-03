@@ -20,7 +20,10 @@
         prices: { jayyid: 0.235, mumtaz: 0.277, super: 0.410, diesel: 0.260 }
     };
 
-    var DEFAULTS = { fuel: "mumtaz", mode: "fill", km: 1200, cons: 8.5, tank: 45, fills: 1 };
+    var DEFAULTS = { fuel: "mumtaz", mode: "fill", cons: 8.5, tank: 45, fills: 1, amount: 5 };
+
+    // Input id -> value it edits.
+    var KEY = { cons2: "cons", tank: "tank", fills: "fills", amount: "amount" };
 
     var data = FALLBACK;        // latest official prices
     var saved = {};             // values stored on this device
@@ -63,7 +66,7 @@
             state[k] = s[k] !== undefined ? s[k] : DEFAULTS[k];
         });
         if (!FUELS.some(function (f) { return f.id === state.fuel; })) state.fuel = DEFAULTS.fuel;
-        if (state.mode !== "km" && state.mode !== "fill") state.mode = DEFAULTS.mode;
+        if (["fill", "price"].indexOf(state.mode) < 0) state.mode = DEFAULTS.mode;
 
         // Typed prices only count for the month they were typed in.
         var o = saved.overrides;
@@ -80,10 +83,6 @@
     /* Calculation */
 
     function usage() {
-        if (state.mode === "km") {
-            var km = positive(state.km);
-            return { litres: km * positive(state.cons) / 100, km: km };
-        }
         return { litres: positive(state.tank) * positive(state.fills), km: 0 };
     }
 
@@ -132,26 +131,65 @@
         });
     }
 
+    function setStats(vals, labels) {
+        for (var i = 0; i < 4; i++) {
+            $(["litres", "perDay", "perKm", "year"][i]).textContent = vals[i];
+            $("sl" + (i + 1)).textContent = labels[i];
+        }
+    }
+
     function render(keepPriceBoxes) {
-        var u = usage();
         var p = price(state.fuel);
-        var month = u.litres * p;
+        var cons = positive(state.cons);
+        var byPrice = state.mode === "price";
+        var rows;
 
-        $("month").textContent = f3(month);
         $("fuelLine").textContent = fuelName(state.fuel) + " at " + f3(p) + " BHD per litre";
-        $("litres").textContent = u.litres.toFixed(1);
-        $("perDay").textContent = f3(month / 30);
-        $("perKm").textContent = u.km > 0 ? f3(month / u.km) : "-";
-        $("year").textContent = f0(month * 12);
 
-        var rows = FUELS.map(function (f) {
-            var m = u.litres * price(f.id);
-            return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
-                '<div class="name">' + f.name + '<small>' + f3(price(f.id)) + ' BHD/L</small></div>' +
-                '<div class="val">' + f3(m) + '<small>per month</small></div>' +
-                '<div class="val">' + f0(m * 12) + '<small>per year</small></div>' +
-                '</div>';
-        });
+        if (byPrice) {
+            var amount = positive(state.amount);
+            var litres = p > 0 ? amount / p : 0;
+            var km = cons > 0 ? litres / cons * 100 : 0;
+
+            $("resultLabel").textContent = "Litres you get";
+            $("month").textContent = litres.toFixed(2);
+            $("unit").textContent = "L";
+            setStats(
+                [f3(amount), km > 0 ? f0(km) : "-", km > 0 ? f3(amount / km) : "-", f3(p)],
+                ["BHD you pay", "km you can drive", "BHD / km", "BHD / litre"]
+            );
+
+            $("cmpTitle").textContent = "Same amount, other fuels";
+            rows = FUELS.map(function (f) {
+                var l = amount / price(f.id);
+                return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
+                    '<div class="name">' + f.name + '<small>' + f3(price(f.id)) + ' BHD/L</small></div>' +
+                    '<div class="val">' + l.toFixed(2) + '<small>litres</small></div>' +
+                    '<div class="val">' + (cons > 0 ? f0(l / cons * 100) : "-") + '<small>km</small></div>' +
+                    '</div>';
+            });
+        } else {
+            var u = usage();
+            var month = u.litres * p;
+
+            $("resultLabel").textContent = "Estimated per month";
+            $("month").textContent = f3(month);
+            $("unit").textContent = "BHD";
+            setStats(
+                [u.litres.toFixed(1), f3(month / 30), u.km > 0 ? f3(month / u.km) : "-", f0(month * 12)],
+                ["litres / month", "BHD / day", "BHD / km", "BHD / year"]
+            );
+
+            $("cmpTitle").textContent = "Same use, other fuels";
+            rows = FUELS.map(function (f) {
+                var m = u.litres * price(f.id);
+                return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
+                    '<div class="name">' + f.name + '<small>' + f3(price(f.id)) + ' BHD/L</small></div>' +
+                    '<div class="val">' + f3(m) + '<small>per month</small></div>' +
+                    '<div class="val">' + f0(m * 12) + '<small>per year</small></div>' +
+                    '</div>';
+            });
+        }
         $("compare").innerHTML = rows.join("");
 
         // Fuel list text shows prices too.
@@ -160,7 +198,7 @@
             sel.options[i].textContent = FUELS[i].name + " · " + f3(price(FUELS[i].id)) + " BHD/L";
         }
 
-        renderLast(u, month);
+        renderLast();
 
         if (!keepPriceBoxes) buildPriceInputs();
         showMode();
@@ -179,42 +217,69 @@
         return (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v) + " fils";
     }
 
-    function renderLast(u, month) {
+    function sign(n, text) {
+        return (n > 0 ? "+" : "-") + text;
+    }
+
+    function renderLast() {
         var last = lastMonth();
         $("lastSection").hidden = !last;
         $("lastLine").hidden = !last;
         if (!last) return;
 
-        var lastCost = u.litres * last.prices[state.fuel];
-        var diff = month - lastCost;
-        var diffText = Math.abs(diff) < 0.0005 ? "no change" : (diff > 0 ? "+" : "-") + f3(Math.abs(diff)) + " BHD";
-        $("lastLine").innerHTML = "Last month (" + last.month + "): <b>" + f3(lastCost) + " BHD</b> &middot; " + diffText;
+        var byPrice = state.mode === "price";
+        var amount = positive(state.amount);
+        var u = byPrice ? null : usage();
+        var nowP = price(state.fuel), beforeP = last.prices[state.fuel];
+        var line;
+
+        if (byPrice) {
+            var lNow = amount / nowP, lBefore = amount / beforeP, d = lNow - lBefore;
+            var dText = Math.abs(d) < 0.005 ? "no change" : sign(d, Math.abs(d).toFixed(2) + " L");
+            line = "Last month (" + last.month + "): <b>" + lBefore.toFixed(2) + " L</b> &middot; " + dText;
+        } else {
+            var cost = u.litres * nowP, lastCost = u.litres * beforeP, diff = cost - lastCost;
+            var diffText = Math.abs(diff) < 0.0005 ? "no change" : sign(diff, f3(Math.abs(diff)) + " BHD");
+            line = "Last month (" + last.month + "): <b>" + f3(lastCost) + " BHD</b> &middot; " + diffText;
+        }
+        $("lastLine").innerHTML = line;
 
         $("lastTitle").textContent = "Compared with " + last.month;
         $("lastCompare").innerHTML = FUELS.map(function (f) {
             var now = price(f.id), before = last.prices[f.id];
             var change = now - before;
             var cls = Math.abs(change) < 0.0005 ? "same" : change > 0 ? "up" : "down";
-            var text = cls === "same" ? "No change" : fils(change);
+            var mid, text, small;
+
+            if (byPrice) {
+                var dl = amount / now - amount / before;
+                mid = '<div class="val">' + (amount / before).toFixed(2) + '<small>litres last month</small></div>';
+                text = cls === "same" ? "No change" : sign(dl, Math.abs(dl).toFixed(2) + " L");
+                small = "same amount";
+            } else {
+                mid = '<div class="val">' + f3(u.litres * before) + '<small>last month</small></div>';
+                text = cls === "same" ? "No change" : fils(change);
+                small = "per litre";
+            }
+
             return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
                 '<div class="name">' + f.name + '<small>' + f3(before) + ' &rarr; ' + f3(now) + '</small></div>' +
-                '<div class="val">' + f3(u.litres * before) + '<small>last month</small></div>' +
-                '<div class="val chg ' + cls + '">' + text + '<small>per litre</small></div>' +
+                mid +
+                '<div class="val chg ' + cls + '">' + text + '<small>' + small + '</small></div>' +
                 '</div>';
         }).join("");
     }
 
     function showMode() {
-        var km = state.mode === "km";
-        $("kmInputs").hidden = !km;
-        $("fillInputs").hidden = km;
-        $("modeKm").setAttribute("aria-pressed", String(km));
-        $("modeFill").setAttribute("aria-pressed", String(!km));
+        $("fillInputs").hidden = state.mode !== "fill";
+        $("amountInputs").hidden = state.mode !== "price";
+        $("modeFill").setAttribute("aria-pressed", String(state.mode === "fill"));
+        $("modePrice").setAttribute("aria-pressed", String(state.mode === "price"));
     }
 
     function fillInputs() {
-        ["km", "cons", "tank", "fills"].forEach(function (id) {
-            $(id).value = state[id];
+        Object.keys(KEY).forEach(function (id) {
+            $(id).value = state[KEY[id]];
         });
     }
 
@@ -234,12 +299,13 @@
             render(true);
         });
 
-        $("modeKm").addEventListener("click", function () { state.mode = "km"; render(true); });
         $("modeFill").addEventListener("click", function () { state.mode = "fill"; render(true); });
+        $("modePrice").addEventListener("click", function () { state.mode = "price"; render(true); });
 
-        ["km", "cons", "tank", "fills"].forEach(function (id) {
+        Object.keys(KEY).forEach(function (id) {
             $(id).addEventListener("input", function () {
-                state[id] = $(id).value === "" ? 0 : parseFloat($(id).value);
+                var v = parseFloat($(id).value);
+                state[KEY[id]] = isFinite(v) && v > 0 ? v : 0;
                 render(true);
             });
         });
@@ -247,11 +313,10 @@
         var steppers = document.querySelectorAll(".stepper button");
         Array.prototype.forEach.call(steppers, function (b) {
             b.addEventListener("click", function () {
-                var id = b.getAttribute("data-target");
+                var key = KEY[b.getAttribute("data-target")];
                 var step = parseFloat(b.getAttribute("data-step"));
-                var next = Math.max(0, Math.round((positive(state[id]) + step) * 100) / 100);
-                state[id] = next;
-                $(id).value = next;
+                state[key] = Math.max(0, Math.round((positive(state[key]) + step) * 100) / 100);
+                fillInputs();
                 render(true);
             });
         });

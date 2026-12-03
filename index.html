@@ -27,31 +27,9 @@
         <select id="fuel" aria-label="Fuel type"></select>
 
         <div class="seg" role="group" aria-label="Calculation method">
-            <button id="modeKm" type="button" aria-pressed="false">By distance</button>
             <button id="modeFill" type="button" aria-pressed="true">By fill-ups</button>
+            <button id="modePrice" type="button" aria-pressed="false">By price</button>
         </div>
-    </div>
-
-    <div class="inputs" id="kmInputs" hidden>
-
-        <div class="card">
-            <label class="card-label" for="km">Distance per month (km)</label>
-            <input id="km" class="big-input" type="number" inputmode="decimal" min="0" step="10">
-            <div class="stepper">
-                <button type="button" data-target="km" data-step="-100" aria-label="Less distance">&minus; 100</button>
-                <button type="button" data-target="km" data-step="100" aria-label="More distance">+ 100</button>
-            </div>
-        </div>
-
-        <div class="card">
-            <label class="card-label" for="cons">Consumption (L per 100 km)</label>
-            <input id="cons" class="big-input" type="number" inputmode="decimal" min="0" step="0.1">
-            <div class="stepper">
-                <button type="button" data-target="cons" data-step="-0.5" aria-label="Lower consumption">&minus; 0.5</button>
-                <button type="button" data-target="cons" data-step="0.5" aria-label="Higher consumption">+ 0.5</button>
-            </div>
-        </div>
-
     </div>
 
     <div class="inputs" id="fillInputs">
@@ -76,21 +54,43 @@
 
     </div>
 
+    <div class="inputs" id="amountInputs" hidden>
+
+        <div class="card">
+            <label class="card-label" for="amount">Amount to spend (BHD)</label>
+            <input id="amount" class="big-input" type="number" inputmode="decimal" min="0" step="0.5">
+            <div class="stepper">
+                <button type="button" data-target="amount" data-step="-1" aria-label="Spend less">&minus; 1</button>
+                <button type="button" data-target="amount" data-step="1" aria-label="Spend more">+ 1</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <label class="card-label" for="cons2">Consumption (L per 100 km), for the distance</label>
+            <input id="cons2" class="big-input" type="number" inputmode="decimal" min="0" step="0.1">
+            <div class="stepper">
+                <button type="button" data-target="cons2" data-step="-0.5" aria-label="Lower consumption">&minus; 0.5</button>
+                <button type="button" data-target="cons2" data-step="0.5" aria-label="Higher consumption">+ 0.5</button>
+            </div>
+        </div>
+
+    </div>
+
     <div class="result">
-        <div class="result-label">Estimated per month</div>
-        <div class="total"><span id="month">0.000</span> <small>BHD</small></div>
+        <div class="result-label" id="resultLabel">Estimated per month</div>
+        <div class="total"><span id="month">0.000</span> <small id="unit">BHD</small></div>
         <div id="fuelLine" class="fuel-line"></div>
         <div id="lastLine" class="last-line" hidden></div>
 
         <div class="stats">
-            <div><b id="litres">0</b><span>litres / month</span></div>
-            <div><b id="perDay">0.000</b><span>BHD / day</span></div>
-            <div><b id="perKm">0.000</b><span>BHD / km</span></div>
-            <div><b id="year">0</b><span>BHD / year</span></div>
+            <div><b id="litres">0</b><span id="sl1">litres / month</span></div>
+            <div><b id="perDay">0.000</b><span id="sl2">BHD / day</span></div>
+            <div><b id="perKm">0.000</b><span id="sl3">BHD / km</span></div>
+            <div><b id="year">0</b><span id="sl4">BHD / year</span></div>
         </div>
     </div>
 
-    <h2>Same use, other fuels</h2>
+    <h2 id="cmpTitle">Same use, other fuels</h2>
     <div class="compare" id="compare"></div>
 
     <div id="lastSection" hidden>

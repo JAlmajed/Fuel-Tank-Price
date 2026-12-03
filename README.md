@@ -5,7 +5,7 @@ A mobile-friendly calculator for monthly fuel cost in Bahrain (BHD). Pick a fuel
 ## Features
 
 - Jayyid 91, Mumtaz 95, Super 98 and Diesel
-- Two ways to calculate: **by distance** (km and L/100 km) or **by fill-ups** (litres and fill-ups per month)
+- Two ways to calculate: **by fill-ups** (litres and fill-ups per month) or **by price** (type an amount in BHD and see how many litres it buys, and how far you can drive)
 - The same use priced on all four fuels
 - Prices come from `prices.json`, which a GitHub Action updates every month
 - You can type your own price to test a rate. It only applies to the current month

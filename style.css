@@ -462,6 +462,11 @@ option {
     padding: 10px 14px;
   }
 
+  .seg button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
   .prices {
     grid-template-columns: repeat(2, 1fr);
   }
