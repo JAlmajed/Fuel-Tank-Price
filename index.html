@@ -65,13 +65,7 @@
             </div>
         </div>
 
-        <div class="card">
-            <label class="card-label" for="cons2">Consumption (L per 100 km), for the distance</label>
-            <input id="cons2" class="big-input" type="number" inputmode="decimal" min="0" step="0.1">
-            <div class="stepper">
-                <button type="button" data-target="cons2" data-step="-0.5" aria-label="Lower consumption">&minus; 0.5</button>
-                <button type="button" data-target="cons2" data-step="0.5" aria-label="Higher consumption">+ 0.5</button>
-            </div>
+    </div>
         </div>
 
     </div>
@@ -82,7 +76,7 @@
         <div id="fuelLine" class="fuel-line"></div>
         <div id="lastLine" class="last-line" hidden></div>
 
-        <div class="stats">
+        <div class="stats" id="stats">
             <div><b id="litres">0</b><span id="sl1">litres / month</span></div>
             <div><b id="perDay">0.000</b><span id="sl2">BHD / day</span></div>
             <div><b id="perKm">0.000</b><span id="sl3">BHD / km</span></div>
@@ -102,6 +96,7 @@
     <div class="prices" id="priceInputs"></div>
 
     <div class="controls">
+        <a class="pill-link" href="history.html">All months</a>
         <button id="resetPrices" type="button">Reset prices</button>
         <button id="resetAll" type="button">Reset everything</button>
     </div>

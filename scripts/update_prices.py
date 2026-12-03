@@ -111,9 +111,10 @@ def main():
                     "month": current.get("month"),
                     "effective": current.get("effective"),
                     "prices": current["prices"],
+                    **({"note": current["note"]} if current.get("note") else {}),
                 },
             )
-        current["history"] = history[:12]
+        current["history"] = history[:120]
         current.update(
             {
                 "month": f"{month} {year}",
@@ -121,6 +122,7 @@ def main():
                 "updated": today.isoformat(),
                 "prices": prices,
                 "source": url,
+                "note": None,
             }
         )
         PRICES_FILE.write_text(json.dumps(current, indent=2) + "\n")

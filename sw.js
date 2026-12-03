@@ -1,11 +1,13 @@
 // Bump this number whenever you want every device to drop its old cache.
-const CACHE_NAME = "bahrain-fuel-cost-v6";
+const CACHE_NAME = "bahrain-fuel-cost-v7";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
     "./app.js",
+    "./history.html",
+    "./history.js",
     "./prices.json",
     "./manifest.json",
     "./icon-v2-180.png",

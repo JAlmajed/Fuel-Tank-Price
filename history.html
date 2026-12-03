@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>Bahrain Fuel Price History</title>
+
+    <link rel="icon" href="icon-v2.ico?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-v2-32.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png?v=2">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#071f33">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <h1>Fuel Price History</h1>
+
+    <div class="nav"><a class="pill-link" href="./">&larr; Calculator</a></div>
+
+    <div class="settings">
+        <select id="fuel" aria-label="Fuel type"></select>
+    </div>
+
+    <div class="result">
+        <div class="result-label" id="label">BHD per litre now</div>
+        <div class="total"><span id="now">0.000</span> <small>BHD</small></div>
+        <div id="nowLine" class="fuel-line"></div>
+
+        <div class="stats">
+            <div><b id="high">-</b><span id="highLabel">highest</span></div>
+            <div><b id="low">-</b><span id="lowLabel">lowest</span></div>
+            <div><b id="chg">-</b><span id="chgLabel">since start</span></div>
+            <div><b id="count">0</b><span>months listed</span></div>
+        </div>
+    </div>
+
+    <div class="chart-card chart">
+        <svg id="chart" viewBox="0 0 360 210" role="img" aria-label="Price per litre by month"></svg>
+    </div>
+
+    <h2>All months (BHD per litre)</h2>
+    <div class="table-wrap">
+        <table class="hist">
+            <thead>
+                <tr><th>Month</th><th data-fuel="jayyid">Jayyid 91</th><th data-fuel="mumtaz">Mumtaz 95</th><th data-fuel="super">Super 98</th><th data-fuel="diesel">Diesel</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
+
+    <p id="note" class="note"></p>
+
+</div>
+
+<script src="history.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+}
+</script>
+
+</body>
+</html>

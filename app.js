@@ -4,7 +4,7 @@
 (function () {
     "use strict";
 
-    var STORE_KEY = "bahrain-fuel-cost-v2";
+    var STORE_KEY = "bahrain-fuel-cost-v3";
 
     var FUELS = [
         { id: "jayyid", name: "Jayyid 91" },
@@ -20,10 +20,10 @@
         prices: { jayyid: 0.235, mumtaz: 0.277, super: 0.410, diesel: 0.260 }
     };
 
-    var DEFAULTS = { fuel: "mumtaz", mode: "fill", cons: 8.5, tank: 45, fills: 1, amount: 5 };
+    var DEFAULTS = { fuel: "jayyid", mode: "fill", tank: 45, fills: 1, amount: 5 };
 
     // Input id -> value it edits.
-    var KEY = { cons2: "cons", tank: "tank", fills: "fills", amount: "amount" };
+    var KEY = { tank: "tank", fills: "fills", amount: "amount" };
 
     var data = FALLBACK;        // latest official prices
     var saved = {};             // values stored on this device
@@ -132,15 +132,20 @@
     }
 
     function setStats(vals, labels) {
+        var ids = ["litres", "perDay", "perKm", "year"];
         for (var i = 0; i < 4; i++) {
-            $(["litres", "perDay", "perKm", "year"][i]).textContent = vals[i];
-            $("sl" + (i + 1)).textContent = labels[i];
+            var shown = i < vals.length;
+            $(ids[i]).parentNode.hidden = !shown;
+            if (shown) {
+                $(ids[i]).textContent = vals[i];
+                $("sl" + (i + 1)).textContent = labels[i];
+            }
         }
+        $("stats").className = vals.length === 3 ? "stats three" : "stats";
     }
 
     function render(keepPriceBoxes) {
         var p = price(state.fuel);
-        var cons = positive(state.cons);
         var byPrice = state.mode === "price";
         var rows;
 
@@ -149,14 +154,13 @@
         if (byPrice) {
             var amount = positive(state.amount);
             var litres = p > 0 ? amount / p : 0;
-            var km = cons > 0 ? litres / cons * 100 : 0;
 
             $("resultLabel").textContent = "Litres you get";
             $("month").textContent = litres.toFixed(2);
             $("unit").textContent = "L";
             setStats(
-                [f3(amount), km > 0 ? f0(km) : "-", km > 0 ? f3(amount / km) : "-", f3(p)],
-                ["BHD you pay", "km you can drive", "BHD / km", "BHD / litre"]
+                [f3(amount), f3(p), p > 0 ? (1 / p).toFixed(2) : "-"],
+                ["BHD you pay", "BHD / litre", "litres per 1 BHD"]
             );
 
             $("cmpTitle").textContent = "Same amount, other fuels";
@@ -165,7 +169,7 @@
                 return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
                     '<div class="name">' + f.name + '<small>' + f3(price(f.id)) + ' BHD/L</small></div>' +
                     '<div class="val">' + l.toFixed(2) + '<small>litres</small></div>' +
-                    '<div class="val">' + (cons > 0 ? f0(l / cons * 100) : "-") + '<small>km</small></div>' +
+                    '<div class="val">' + (1 / price(f.id)).toFixed(2) + '<small>per 1 BHD</small></div>' +
                     '</div>';
             });
         } else {

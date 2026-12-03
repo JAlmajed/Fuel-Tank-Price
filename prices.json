@@ -40,7 +40,89 @@
         "super": 0.38,
         "diesel": 0.229
       }
+    },
+    {
+      "month": "August 2026",
+      "effective": "2026-08-02",
+      "prices": {
+        "jayyid": 0.222,
+        "mumtaz": 0.247,
+        "super": 0.362,
+        "diesel": 0.229
+      }
+    },
+    {
+      "month": "July 2026",
+      "effective": "2026-07-02",
+      "prices": {
+        "jayyid": 0.222,
+        "mumtaz": 0.247,
+        "super": 0.362,
+        "diesel": 0.229
+      }
+    },
+    {
+      "month": "June 2026",
+      "effective": "2026-06-02",
+      "prices": {
+        "jayyid": 0.233,
+        "mumtaz": 0.269,
+        "super": 0.362,
+        "diesel": 0.229
+      }
+    },
+    {
+      "month": "May 2026",
+      "effective": "2026-05-02",
+      "prices": {
+        "jayyid": 0.233,
+        "mumtaz": 0.269,
+        "super": 0.362,
+        "diesel": 0.229
+      }
+    },
+    {
+      "month": "April 2026",
+      "effective": "2026-04-01",
+      "prices": {
+        "jayyid": 0.223,
+        "mumtaz": 0.253,
+        "super": 0.314,
+        "diesel": 0.22
+      }
+    },
+    {
+      "month": "March 2026",
+      "effective": "2026-03-01",
+      "prices": {
+        "jayyid": 0.218,
+        "mumtaz": 0.235,
+        "super": 0.265,
+        "diesel": 0.2
+      },
+      "note": "Unchanged from February"
+    },
+    {
+      "month": "February 2026",
+      "effective": "2026-02-02",
+      "prices": {
+        "jayyid": 0.218,
+        "mumtaz": 0.235,
+        "super": 0.265,
+        "diesel": 0.2
+      }
+    },
+    {
+      "month": "January 2026",
+      "effective": "2025-12-30",
+      "prices": {
+        "jayyid": 0.22,
+        "mumtaz": 0.235,
+        "super": 0.265,
+        "diesel": 0.2
+      },
+      "note": "Set on 30 December 2025"
     }
   ],
-  "source": "Announcement image shared by the app owner, 2026-12-01"
+  "note": "From a shared announcement image, not yet checked against the official notice"
 }

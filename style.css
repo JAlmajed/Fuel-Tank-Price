@@ -237,6 +237,10 @@ option {
   color: var(--ball);
 }
 
+.stats.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .last-line {
   margin-top: 4px;
   font-size: 14px;
@@ -458,6 +462,10 @@ option {
     gap: 14px 10px;
   }
 
+  .stats.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .row {
     padding: 10px 14px;
   }
@@ -471,3 +479,110 @@ option {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Price history page and link */
+
+.pill-link {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--ball);
+  border-radius: 999px;
+  color: var(--ball);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.nav .pill-link {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-color: var(--line);
+  color: var(--paper);
+}
+
+.chart-card {
+  margin-top: 20px;
+  padding: 14px 10px 10px;
+  border-radius: 24px;
+  background: var(--court);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.chart-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { fill: var(--mute); font-size: 10px; font-weight: 600; }
+.chart .line { fill: none; stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--paper); }
+.chart .now { fill: var(--ball); }
+.chart .val { fill: var(--ball); font-size: 12px; font-weight: 800; }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--fill);
+}
+
+.hist {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hist th,
+.hist td {
+  padding: 10px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.hist th:first-child,
+.hist td:first-child {
+  position: sticky;
+  left: 0;
+  padding-left: 14px;
+  text-align: left;
+  background: var(--night);
+}
+
+.hist th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.hist th.on { color: var(--ball); }
+
+.hist td b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.hist td small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hist td.m b { font-size: 14px; }
+.hist td.m small { font-weight: 600; color: var(--mute); }
+
+.hist tr.current td { background: rgba(255, 138, 31, 0.10); }
+.hist tr.current td:first-child { background: #1b2a33; }
+.hist tr:last-child td { border-bottom: 0; }
+.hist td.on b { color: var(--ball); }
