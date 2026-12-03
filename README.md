@@ -8,7 +8,6 @@ A mobile-friendly calculator for monthly fuel cost in Bahrain (BHD). Pick a fuel
 - Two ways to calculate: **by fill-ups** (litres and fill-ups per month) or **by price** (type an amount in BHD and see how many litres it buys, and how far you can drive)
 - The same use priced on all four fuels
 - Prices come from `prices.json`, which a GitHub Action updates every month
-- You can type your own price to test a rate. It only applies to the current month
 - Your inputs are saved on your device
 - Works offline after the first visit and can be added to the iPhone home screen
 

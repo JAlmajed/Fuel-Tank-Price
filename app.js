@@ -28,7 +28,6 @@
     var data = FALLBACK;        // latest official prices
     var saved = {};             // values stored on this device
     var state = {};
-    var overrides = {};         // prices the user typed in, valid for data.month only
 
     function $(id) { return document.getElementById(id); }
 
@@ -52,10 +51,7 @@
 
     function save() {
         try {
-            localStorage.setItem(STORE_KEY, JSON.stringify({
-                state: state,
-                overrides: { month: data.month, prices: overrides }
-            }));
+            localStorage.setItem(STORE_KEY, JSON.stringify({ state: state }));
         } catch (e) { /* private mode: ignore */ }
     }
 
@@ -68,15 +64,11 @@
         if (!FUELS.some(function (f) { return f.id === state.fuel; })) state.fuel = DEFAULTS.fuel;
         if (["fill", "price"].indexOf(state.mode) < 0) state.mode = DEFAULTS.mode;
 
-        // Typed prices only count for the month they were typed in.
-        var o = saved.overrides;
-        overrides = o && o.month === data.month && o.prices ? o.prices : {};
     }
 
     /* Prices */
 
     function price(id) {
-        if (overrides[id] > 0) return overrides[id];
         return data.prices[id];
     }
 
@@ -104,33 +96,6 @@
         sel.value = state.fuel;
     }
 
-    function buildPriceInputs() {
-        var box = $("priceInputs");
-        box.innerHTML = "";
-        FUELS.forEach(function (f) {
-            var label = document.createElement("label");
-            label.setAttribute("for", "price-" + f.id);
-            label.textContent = f.name;
-
-            var input = document.createElement("input");
-            input.id = "price-" + f.id;
-            input.type = "number";
-            input.inputMode = "decimal";
-            input.step = "0.001";
-            input.min = "0";
-            input.value = f3(price(f.id));
-            input.addEventListener("input", function () {
-                var v = parseFloat(input.value);
-                if (isFinite(v) && v > 0) overrides[f.id] = v;
-                else delete overrides[f.id];
-                render(true);
-            });
-
-            label.appendChild(input);
-            box.appendChild(label);
-        });
-    }
-
     function setStats(vals, labels) {
         var ids = ["litres", "perDay", "perKm", "year"];
         for (var i = 0; i < 4; i++) {
@@ -144,7 +109,7 @@
         $("stats").className = "stats c" + vals.length;
     }
 
-    function render(keepPriceBoxes) {
+    function render() {
         var p = price(state.fuel);
         var byPrice = state.mode === "price";
         var rows;
@@ -200,7 +165,6 @@
 
         renderLast();
 
-        if (!keepPriceBoxes) buildPriceInputs();
         showMode();
         save();
     }
@@ -287,7 +251,6 @@
         var text = "Rates set by the Fuel Pricing and Monitoring Committee for " + data.month +
             ". Bahrain resets them every month.";
         if (data.updated) text += " Prices last checked " + data.updated + ".";
-        if (Object.keys(overrides).length) text += " You are using some prices you typed in.";
         $("note").textContent = text;
     }
 
@@ -296,17 +259,17 @@
     function bind() {
         $("fuel").addEventListener("change", function () {
             state.fuel = $("fuel").value;
-            render(true);
+            render();
         });
 
-        $("modeFill").addEventListener("click", function () { state.mode = "fill"; render(true); });
-        $("modePrice").addEventListener("click", function () { state.mode = "price"; render(true); });
+        $("modeFill").addEventListener("click", function () { state.mode = "fill"; render(); });
+        $("modePrice").addEventListener("click", function () { state.mode = "price"; render(); });
 
         Object.keys(KEY).forEach(function (id) {
             $(id).addEventListener("input", function () {
                 var v = parseFloat($(id).value);
                 state[KEY[id]] = isFinite(v) && v > 0 ? v : 0;
-                render(true);
+                render();
             });
         });
 
@@ -317,23 +280,15 @@
                 var step = parseFloat(b.getAttribute("data-step"));
                 state[key] = Math.max(0, Math.round((positive(state[key]) + step) * 100) / 100);
                 fillInputs();
-                render(true);
+                render();
             });
         });
 
-        $("resetPrices").addEventListener("click", function () {
-            overrides = {};
-            buildFuelSelect();
-            render(false);
-            writeNote();
-        });
-
         $("resetAll").addEventListener("click", function () {
-            overrides = {};
             Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
             $("fuel").value = state.fuel;
             fillInputs();
-            render(false);
+            render();
             writeNote();
         });
     }
@@ -344,7 +299,7 @@
         buildFuelSelect();
         fillInputs();
         bind();
-        render(false);
+        render();
         writeNote();
     }
 
