@@ -141,7 +141,7 @@
                 $("sl" + (i + 1)).textContent = labels[i];
             }
         }
-        $("stats").className = vals.length === 3 ? "stats three" : "stats";
+        $("stats").className = "stats c" + vals.length;
     }
 
     function render(keepPriceBoxes) {
@@ -179,18 +179,14 @@
             $("resultLabel").textContent = "Estimated per month";
             $("month").textContent = f3(month);
             $("unit").textContent = "BHD";
-            setStats(
-                [u.litres.toFixed(1), f3(month / 30), u.km > 0 ? f3(month / u.km) : "-", f0(month * 12)],
-                ["litres / month", "BHD / day", "BHD / km", "BHD / year"]
-            );
+            setStats([u.litres.toFixed(1)], ["litres / month"]);
 
             $("cmpTitle").textContent = "Same use, other fuels";
             rows = FUELS.map(function (f) {
                 var m = u.litres * price(f.id);
-                return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
+                return '<div class="row two' + (f.id === state.fuel ? " on" : "") + '">' +
                     '<div class="name">' + f.name + '<small>' + f3(price(f.id)) + ' BHD/L</small></div>' +
                     '<div class="val">' + f3(m) + '<small>per month</small></div>' +
-                    '<div class="val">' + f0(m * 12) + '<small>per year</small></div>' +
                     '</div>';
             });
         }

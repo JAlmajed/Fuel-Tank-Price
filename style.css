@@ -237,7 +237,11 @@ option {
   color: var(--ball);
 }
 
-.stats.three {
+.stats.c1 {
+  grid-template-columns: 1fr;
+}
+
+.stats.c3 {
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -302,6 +306,10 @@ option {
 
 .row.on {
   border-color: var(--ball);
+}
+
+.row.two {
+  grid-template-columns: 1.4fr 1fr;
 }
 
 .row .name {
@@ -462,7 +470,11 @@ option {
     gap: 14px 10px;
   }
 
-  .stats.three {
+  .stats.c1 {
+    grid-template-columns: 1fr;
+  }
+
+  .stats.c3 {
     grid-template-columns: repeat(3, 1fr);
   }
 
