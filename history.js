@@ -104,26 +104,25 @@
 
         drawChart();
 
-        renderPercent();
-    }
-
-    function renderPercent() {
-        var base = entries[entries.length - 1];                     // oldest month (December 2025)
-        var end = entries.length > 1 ? entries[1] : entries[0];     // last month
-
-        $("pctTitle").textContent = "Change from " + base.month + " to " + end.month;
-        $("pct").innerHTML = FUELS.map(function (f) {
-            var from = base.prices[f.id], to = end.prices[f.id];
-            var diff = to - from;
-            var pct = from > 0 ? diff / from * 100 : 0;
-            var k = cls(diff);
-            var pctText = (pct > 0 ? "+" : pct < 0 ? "-" : "") + Math.abs(pct).toFixed(1) + "%";
-            return '<div class="row' + (f.id === fuel ? " on" : "") + '">' +
-                '<div class="name">' + f.name + '<small>' + f3(from) + ' &rarr; ' + f3(to) + '</small></div>' +
-                '<div class="val chg ' + k + '">' + fils(diff) + ' fils<small>per litre</small></div>' +
-                '<div class="val chg ' + k + '">' + pctText + '<small>since ' + shortMonth(base.month) + '</small></div>' +
-                '</div>';
+        $("rows").innerHTML = entries.map(function (e, i) {
+            var older = entries[i + 1];
+            var cells = FUELS.map(function (f) {
+                var p = e.prices[f.id], small;
+                if (!older) small = '<small class="chg same">&nbsp;</small>';
+                else {
+                    var c = p - older.prices[f.id], k = cls(c);
+                    small = '<small class="chg ' + k + '">' + (k === "same" ? "no change" : fils(c) + " fils") + '</small>';
+                }
+                return '<td class="' + (f.id === fuel ? "on" : "") + '"><b>' + f3(p) + '</b>' + small + '</td>';
+            }).join("");
+            var sub = e.current ? "now" : (e.note || "");
+            return '<tr class="' + (e.current ? "current" : "") + '"><td class="m"><b>' + e.month.replace(" 20", " '") +
+                '</b><small>' + sub + '</small></td>' + cells + '</tr>';
         }).join("");
+
+        Array.prototype.forEach.call(document.querySelectorAll("th[data-fuel]"), function (th) {
+            th.className = th.getAttribute("data-fuel") === fuel ? "on" : "";
+        });
     }
 
     function start() {
@@ -136,7 +135,7 @@
         sel.value = fuel;
         sel.addEventListener("change", function () { fuel = sel.value; render(); });
 
-        var n = "Prices in BHD per litre, set by the Fuel Pricing and Monitoring Committee. The list starts in " + entries[entries.length - 1].month + ". New rates took effect on 30 December 2025, so that month shows the old rates. The change is measured from December 2025 to last month.";
+        var n = "Prices in BHD per litre, set by the Fuel Pricing and Monitoring Committee. The list starts in " + entries[entries.length - 1].month + ". New rates took effect on 30 December 2025, so that month shows the old rates.";
         if (entries[0].note) n += " " + entries[0].month + ": " + entries[0].note.charAt(0).toLowerCase() + entries[0].note.slice(1) + ".";
         $("note").textContent = n;
         render();

@@ -45,8 +45,15 @@
         <svg id="chart" viewBox="0 0 360 224" role="img" aria-label="Price per litre by month"></svg>
     </div>
 
-    <h2 id="pctTitle">Change since December 2025</h2>
-    <div class="compare" id="pct"></div>
+    <h2>All months (BHD per litre)</h2>
+    <div class="table-wrap">
+        <table class="hist">
+            <thead>
+                <tr><th>Month</th><th data-fuel="jayyid">Jayyid 91</th><th data-fuel="mumtaz">Mumtaz 95</th><th data-fuel="super">Super 98</th><th data-fuel="diesel">Diesel</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
 
     <p id="note" class="note"></p>
 
