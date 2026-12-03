@@ -217,6 +217,10 @@
         return (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v) + " fils";
     }
 
+    function trend(v, tol) {
+        return Math.abs(v) < tol ? "same" : v > 0 ? "up" : "down";
+    }
+
     function sign(n, text) {
         return (n > 0 ? "+" : "-") + text;
     }
@@ -247,25 +251,24 @@
         $("lastTitle").textContent = "Compared with " + last.month;
         $("lastCompare").innerHTML = FUELS.map(function (f) {
             var now = price(f.id), before = last.prices[f.id];
-            var change = now - before;
-            var cls = Math.abs(change) < 0.0005 ? "same" : change > 0 ? "up" : "down";
-            var mid, text, small;
+            var change = now - before;                         // BHD per litre
+            var litresBefore = byPrice ? amount / before : u.litres;
+            var spendBefore = byPrice ? amount : u.litres * before;
+            var costDiff = litresBefore * change;              // same litres, new price
+            var litreDiff = spendBefore / now - litresBefore;  // same money, new price
 
-            if (byPrice) {
-                var dl = amount / now - amount / before;
-                mid = '<div class="val">' + (amount / before).toFixed(2) + '<small>litres last month</small></div>';
-                text = cls === "same" ? "No change" : sign(dl, Math.abs(dl).toFixed(2) + " L");
-                small = "same amount";
-            } else {
-                mid = '<div class="val">' + f3(u.litres * before) + '<small>last month</small></div>';
-                text = cls === "same" ? "No change" : fils(change);
-                small = "per litre";
-            }
+            var k1 = trend(change, 0.0005), k2 = trend(costDiff, 0.0005);
+            var k3 = Math.abs(litreDiff) < 0.005 ? "same" : litreDiff > 0 ? "down" : "up"; // more litres is good
 
-            return '<div class="row' + (f.id === state.fuel ? " on" : "") + '">' +
+            var t1 = k1 === "same" ? "0 fils" : fils(change);
+            var t2 = k2 === "same" ? "0.000" : sign(costDiff, f3(Math.abs(costDiff)));
+            var t3 = k3 === "same" ? "0.00 L" : sign(litreDiff, Math.abs(litreDiff).toFixed(2) + " L");
+
+            return '<div class="row four' + (f.id === state.fuel ? " on" : "") + '">' +
                 '<div class="name">' + f.name + '<small>' + f3(before) + ' &rarr; ' + f3(now) + '</small></div>' +
-                mid +
-                '<div class="val chg ' + cls + '">' + text + '<small>' + small + '</small></div>' +
+                '<div class="val chg ' + k1 + '">' + t1 + '<small>per litre</small></div>' +
+                '<div class="val chg ' + k2 + '">' + t2 + '<small>' + (byPrice ? "BHD, same L" : "BHD / month") + '</small></div>' +
+                '<div class="val chg ' + k3 + '">' + t3 + '<small>same spend</small></div>' +
                 '</div>';
         }).join("");
     }
